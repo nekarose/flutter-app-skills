@@ -1,0 +1,29 @@
+Generate ONE image and save it in the working directory as position.png.
+
+It is the picture for a 4x4 position puzzle: the game cuts it into SIXTEEN
+squares and the player rebuilds it from the squares alone, with no outline or
+hints. So every sixteenth of it has to be recognisable on its own.
+
+SCENE: one dense whimsical diorama that joins three places into a single
+village street — {장소1}, {장소2}, and {장소3}. Give each place its own region of the
+frame (for example one on the left, one upper right, one lower right), and
+give those regions clearly different colours and materials so the squares
+from one region never look like squares from another.
+
+RULES FOR THE SIXTEEN SQUARES
+  * No large empty sky, blank wall, still water or flat floor — any of those
+    makes several squares identical. At most a thin strip of sky at the top.
+  * No pattern that repeats across the whole picture (rows of identical jars,
+    identical roof tiles everywhere). Repetition is fine inside one region.
+  * Paths, stairs, rails or ropes that run across region boundaries are good:
+    they tie neighbouring squares together.
+
+CHARACTER: exactly one — Dumbo — the orange plush creature with the pink bow — small, somewhere in the scene, not centred.
+The attached images are identity references.
+
+FILE: square 1254x1254 PNG, opaque RGB, NO alpha, full-bleed. Premium
+whimsical cinematic 3D plush storybook style. No text, numbers, logos,
+watermarks, puzzle-piece lines or UI.
+
+When saved, run `sips -g pixelWidth -g pixelHeight -g hasAlpha position.png`
+and print one line.

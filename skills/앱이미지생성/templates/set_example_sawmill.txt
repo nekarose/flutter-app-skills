@@ -1,0 +1,85 @@
+Generate NINE images for one set of a mobile puzzle game, and save them in the working directory as 01.png through 09.png.
+
+THE SET: a river sawmill — a log pond, a big saw, planks, bark, sawdust.
+
+For each image: BIG SUBJECT / texture rung / dominant colour.
+
+  01  a still mill pond reflecting the sky / rung 1 / pond blue
+  02  smooth sawn cedar plank faces / rung 2 / cedar pink
+  03  a soft heap of fine sawdust / rung 3 / sawdust blond
+  04  chunky rough bark logs / rung 4 / bark brown
+  05  loose weathered slabs and offcuts / rung 5 / weathered grey
+  06  the fine teeth of a big saw blade, close / rung 6 / blade steel-blue
+  07  a glossy oiled walnut tabletop / rung 1 / walnut dark
+  08  a coarse stack of split firewood / rung 4 / firewood ochre
+  09  a dense carpet of pine needles / rung 6 / pine green
+
+No open sky in any picture except at most one strip — every subject fills the frame edge to edge.
+
+THE TEXTURE LADDER — the part most sets get wrong
+Nine materials with nine different NAMES is not enough. Stone, split logs,
+planks, brass, cloth, coals and straw all feel about the same roughness, and a
+set built from them reads as one material. The nine have to span the ladder
+below, and the two ends are not optional.
+
+  rung 1  mirror-smooth   still water, poured lacquer, wet glaze, sheet glass
+  rung 2  flat and crisp  folded cloth, painted board, raked sand, pressed clay
+  rung 3  soft and downy  fur, raw wool, flour, moss
+  rung 4  chunky          split wood, rough stone, woven mat, coarse basket
+  rung 5  loose and messy strewn straw, crumpled paper, foam, gravel, husks
+  rung 6  fine and dense  taut threads, bristles, chain, dense grass, fish net
+
+Use rung 1 for at least one picture and rung 6 for at least one. Spread the
+other seven across rungs 2 to 5. Write the rung into the scene: a rung-1
+picture is a still liquid or a polished sheet filling the frame, not a shiny
+object sitting on a rough floor.
+
+FILE SPEC, every image: square 1254x1254 PNG, opaque RGB with NO alpha
+channel, full-bleed to all four edges and corners. No text, no numbers, no
+logo, no watermark, no puzzle-piece lines or seams or arrows, no UI.
+
+STYLE: premium whimsical cinematic 3D plush storybook. The attached images are
+exact identity references for the four characters — match their design, colour
+and proportions. One character per image, and only one.
+
+WHO IS IN WHICH FILE
+  01, 02, 03  Dumbo — the orange plush creature with the pink bow (refs 1-2)
+  04, 05      sea bunny — low white slug body, exactly two long black
+              feather-pattern rhinophores, exactly one rear fan gill tuft.
+              No legs, no arms, no side ears (ref 3)
+  06, 07      clione — translucent pale ice-blue tapered body, exactly two
+              short head horns, exactly two side wing fins, tiny closed mouth.
+              No arms, no legs, no extra wings (ref 4)
+  08, 09      blobfish — smooth low oval pink body, drooping nose with a thin
+              closed mouth, exactly two side pectoral fins, one rear tail fin.
+              Face visible — never a rear view (ref 5)
+
+HOW THIS SET HAS TO WORK — READ THIS TWICE
+The game cuts each picture into four quarters and mixes the quarters of all
+nine pictures onto one board. The player has to tell which picture a quarter
+came from.
+
+Colour alone must NOT be enough to do that. If every picture is one flat
+colour the game stops being a picture puzzle and becomes a colour-matching
+puzzle, and the art is wasted. So:
+
+  * BIG SUBJECT, every picture. One object owns more than half the frame —
+    the thing named in the list below. Cut into quarters, EVERY quarter must
+    contain a piece of that object, so the player identifies it by what it is
+    ("this is the rim of the millstone"), not by its colour.
+  * MATERIAL, every picture different. The nine must feel different to the
+    touch: smooth wet glass, coarse rope, loose sand, woven cloth, rough
+    stone, soft fur, polished metal, dry straw, foam. Two pictures may share
+    a colour family if their material is clearly different.
+  * The dominant colour should hold roughly 75-80% of the frame — NOT more.
+    Leave the rest for the subject, its shadow, and a second note of colour.
+    A picture that reads as a single flat swatch is wrong.
+  * Do not scatter sparks, neon or multi-coloured lights across a frame, and
+    do not split a frame between two equally strong colours.
+
+COMPOSITION: vary scale, camera height and what the character is doing across
+the nine — close-up, mid, wide; floor level and above; resting, carrying,
+peering, reaching. No two images may repeat a pose or a camera angle.
+
+When all nine are saved, run `sips -g pixelWidth -g pixelHeight -g hasAlpha`
+on each and print only a one-line summary per file.

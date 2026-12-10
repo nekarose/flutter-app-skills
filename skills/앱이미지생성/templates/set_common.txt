@@ -1,0 +1,66 @@
+FILE SPEC, every image: square 1254x1254 PNG, opaque RGB with NO alpha
+channel, full-bleed to all four edges and corners. No text, no numbers, no
+logo, no watermark, no puzzle-piece lines or seams or arrows, no UI.
+
+STYLE: premium whimsical cinematic 3D plush storybook. The attached images are
+exact identity references for the four characters — match their design, colour
+and proportions. One character per image, and only one.
+
+WHO IS IN WHICH FILE  (six characters since 2026-10-21; attach refs in this order:
+dumbo_a, dumbo_b, seabunny, clione, blobfish, pufferfish, seahorse)
+  01, 02      Dumbo — the orange plush creature with the pink bow (refs 1-2)
+  03          pufferfish — pale lemon-yellow ball, creamy belly, soft rounded
+              spines, two small side fins, a little tail fin. Never orange
+              or pink (ref 6)
+  04          sea bunny — low white slug body, exactly two long black
+              feather-pattern rhinophores, exactly one rear fan gill tuft.
+              No legs, no arms, no side ears (ref 3)
+  05          clione — translucent pale ice-blue tapered body, exactly two
+              short head horns, exactly two side wing fins, tiny closed mouth.
+              No arms, no legs, no extra wings (ref 4)
+  06          blobfish — smooth low oval pink body, drooping nose with a thin
+              closed mouth, exactly two side pectoral fins, one rear tail fin.
+              Face visible — never a rear view (ref 5)
+  07          seahorse — mint-green, paler belly, upright with a curled tail,
+              small crest and dorsal fin (ref 7)
+  08          sea bunny again, 09 clione again (or any two of the five non-Dumbo
+              characters, as long as 08 and 09 are different characters)
+
+HOW THIS SET HAS TO WORK — READ THIS TWICE
+The game cuts each picture into four quarters and mixes the quarters of all
+nine pictures onto one board. The player has to tell which picture a quarter
+came from.
+
+Colour alone must NOT be enough to do that. If every picture is one flat
+colour the game stops being a picture puzzle and becomes a colour-matching
+puzzle, and the art is wasted. So:
+
+  * BIG SUBJECT, every picture. One object owns more than half the frame —
+    the thing named in the list below. Cut into quarters, EVERY quarter must
+    contain a piece of that object, so the player identifies it by what it is
+    ("this is the rim of the millstone"), not by its colour.
+  * MATERIAL, every picture different. The nine must feel different to the
+    touch: smooth wet glass, coarse rope, loose sand, woven cloth, rough
+    stone, soft fur, polished metal, dry straw, foam. Two pictures may share
+    a colour family if their material is clearly different.
+  * The dominant colour should hold roughly 75-80% of the frame — NOT more.
+    Leave the rest for the subject, its shadow, and a second note of colour.
+    A picture that reads as a single flat swatch is wrong.
+  * Do not scatter sparks, neon or multi-coloured lights across a frame, and
+    do not split a frame between two equally strong colours.
+
+COMPOSITION: vary scale, camera height and what the character is doing across
+the nine — close-up, mid, wide; floor level and above; resting, carrying,
+peering, reaching. No two images may repeat a pose or a camera angle.
+
+STAGING (owner, 2026-11-30): give every picture its own WHERE / DOING / FACE
+line and shuffle them per set — nine places in the frame (corners, edges,
+centre, high, low, far back), nine actions (leaping, peeking from behind,
+tumbling, balancing on top, pushing, spinning, napping, dangling, diving in)
+and nine expressions (laughing, surprised, sleepy, determined, giggling,
+awestruck, winking, proud, shy). Eyes and mouth may change for the
+expression; body shape, colours and markings stay as the reference.
+Left free, the model puts every character mid-frame, front-on, smiling.
+
+When all nine are saved, run `sips -g pixelWidth -g pixelHeight -g hasAlpha`
+on each and print only a one-line summary per file.

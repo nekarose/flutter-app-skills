@@ -1,0 +1,27 @@
+Generate ONE image and save it in the working directory as header.png.
+
+Use the LANDSCAPE size (1536x1024). It is the hero header of an App Store
+product page and its search-result tile, and will be cropped to 16:9 by
+trimming about 80px from the top and bottom — keep everything important in
+the middle band.
+
+SCENE: a cozy, magical picture-puzzle world. Large square picture tiles —
+each showing a different little scene (a noodle kitchen, a snowy hill, a
+pearl lagoon, an ice-cream parlour, a lantern village) — tumble gently down
+from the sky and click together in fours into finished pictures on a soft
+glowing board. In the middle, Dumbo — the orange plush creature with the pink
+bow (refs 1-2) — happily pushes one tile into place, large and clearly the
+hero, slightly left of centre. Around it, smaller: the sea bunny (ref 3) riding
+a falling tile, the clione (ref 4) floating beside a finished picture, the
+blobfish (ref 5) peeking from behind a tile stack. Match the reference
+designs exactly; one of each, no other creatures.
+
+COMPOSITION: wide, airy, warm sunset light with a soft lavender-to-peach
+sky. Keep the lower fifth calm and simple (soft clouds or a gentle glow) —
+the store lays the app name over it. No text, no numbers, no letters, no
+logo, no watermark, no UI, no puzzle-piece jigsaw tabs (the tiles are plain
+squares). Premium whimsical cinematic 3D plush storybook style.
+
+FILE: PNG, opaque RGB, NO alpha, full-bleed.
+When saved, run `sips -g pixelWidth -g pixelHeight -g hasAlpha header.png`
+and print one line.
