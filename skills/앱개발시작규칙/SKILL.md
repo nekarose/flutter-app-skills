@@ -103,7 +103,7 @@ Future<void> presentFullScreen(Future<void> Function() show, Completer<void> don
 }
 ```
 
-- **터치 복귀(덤보 드랍에서 굳음):** 전면 화면 광고가 떠 있는 동안에는 모든 터치를 광고가 가져가므로, 앱의 Flutter 화면에는 터치가 오지 않는다. 그러니 **광고를 띄운 뒤 앱 화면에 터치가 하나라도 들어오면 광고가 이미 닫힌 것**으로 보고 곧바로 `giveUp('touch')` 한다. 광고를 X 로 닫았는데 닫힘 콜백이 안 온 경우(앱을 떠나지 않아 복귀 신호도 없는 경우)를 이것이 잡는다. 사용자가 화면을 한 번 누르면 즉시 돌아온다. 구현은 위 코드처럼 `GestureBinding.instance.pointerRouter.addGlobalRoute` 로 광고를 기다리는 동안에만 전역 경로를 걸고 `finally` 에서 뗀다(덤보 드랍 `lib/interstitial_ad.dart` `guardFullScreenAd`). 앱 최상단(`MaterialApp.builder`)에 `Listener(onPointerDown: …, behavior: HitTestBehavior.translucent)` 를 두는 방법도 같다. 전면·보상형 모두 적용한다. **무장은 `onAdShowedFullScreenContent` 를 받은 뒤에** 한다. 띄우라고 부른 뒤 실제로 뜨기 전의 틈에 누른 손을 "닫혔다"로 읽으면, 광고 밑에서 게임이 돌기 시작한다.
+- **터치 복귀(덤보 드랍에서 굳음):** 전면 화면 광고가 떠 있는 동안에는 모든 터치를 광고가 가져가므로, 앱의 Flutter 화면에는 터치가 오지 않는다. 그러니 **광고를 띄운 뒤 앱 화면에 터치가 하나라도 들어오면 광고가 이미 닫힌 것**으로 보고 곧바로 `giveUp('touch')` 한다. 광고를 X 로 닫았는데 닫힘 콜백이 안 온 경우(앱을 떠나지 않아 복귀 신호도 없는 경우)를 이것이 잡는다. 사용자가 화면을 한 번 누르면 즉시 돌아온다. 구현은 위 코드처럼 `GestureBinding.instance.pointerRouter.addGlobalRoute` 로 광고를 기다리는 동안에만 전역 경로를 걸고 `finally` 에서 뗀다(예: `lib/full_screen_ad.dart`). 앱 최상단(`MaterialApp.builder`)에 `Listener(onPointerDown: …, behavior: HitTestBehavior.translucent)` 를 두는 방법도 같다. 전면·보상형 모두 적용한다. **무장은 `onAdShowedFullScreenContent` 를 받은 뒤에** 한다. 띄우라고 부른 뒤 실제로 뜨기 전의 틈에 누른 손을 "닫혔다"로 읽으면, 광고 밑에서 게임이 돌기 시작한다.
 - `onGiveUp` 에는 `ad.dispose` 를 넘긴다. 상한은 전면 60초, 보상형 90초로 둔다.
 - 보상형이 중간에 포기되더라도 이미 받은 `earned` 는 그대로 돌려준다.
 - 닫힘 콜백 안에 `DiagLog.add('ads: dismissed callback')` 을 넣는다. 판을 여는 쪽에도 한 줄 남긴다. 그래야 "닫힘이 안 왔다"와 "닫힘 뒤에 멈췄다"를 기록으로 가를 수 있다.

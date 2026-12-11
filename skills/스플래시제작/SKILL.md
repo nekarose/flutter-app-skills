@@ -1,6 +1,6 @@
 ---
 name: 스플래시제작
-description: Flutter 모바일 게임의 첫 화면 묶음을 만드는 절차 — 앱 아이콘(iOS 1024 원본 → iOS 크기별·안드로이드 적응형), 네이티브 실행 화면, 만든 곳 로고 스플래시(now,labs), 게임 로고 스플래시, 그리고 그 사이 전환. 새 게임에 처음 붙일 때, 아이콘·로고를 갈아 끼울 때, 앱을 켤 때 흰 섬광이 번쩍이거나 로고가 스치듯 지나간다는 제보를 받았을 때 쓴다. 그림은 Codex CLI 로 받는다. 덤보 점프에서 굳은 값을 본보기로 한다.
+description: Flutter 모바일 게임의 첫 화면 묶음을 만드는 절차 — 앱 아이콘(iOS 1024 원본 → iOS 크기별·안드로이드 적응형), 네이티브 실행 화면, 만든 곳(스튜디오) 로고 스플래시, 게임 로고 스플래시, 그리고 그 사이 전환. 새 게임에 처음 붙일 때, 아이콘·로고를 갈아 끼울 때, 앱을 켤 때 흰 섬광이 번쩍이거나 로고가 스치듯 지나간다는 제보를 받았을 때 쓴다. 그림은 Codex CLI 로 받고, 없으면 코드(dart:ui)로 그린다. 덤보 점프에서 굳은 값을 본보기로 한다.
 ---
 
 # 스플래시제작 — 아이콘부터 지도까지 첫 3초
@@ -13,6 +13,10 @@ description: Flutter 모바일 게임의 첫 화면 묶음을 만드는 절차 �
 ```
 
 본보기 구조: `_Phase.deciding → brand → splash → map` 처럼 한 화면 안의 단계로 둔다.
+
+**첫 앱이면 겹을 줄여도 된다.** 스튜디오 로고·인트로가 없으면 「네이티브 실행 화면 → 홈」 두 겹만 두고, 바탕색만 맞춘다. 아래 값(덤보 점프)은 사례다.
+
+**Codex 가 없을 때 아이콘:** 1024×1024 를 `dart:ui` 로 그리는 시험 파일 하나(`tool/make_icon_test.dart`: `PictureRecorder` → `toImage` → PNG 저장, `flutter test tool/make_icon_test.dart` 로 실행)를 둔다. 바탕색 + 주인공 실루엣 + 큰 형태 하나, 글자 없음, 알파 없음. PIL 이 없어도 된다.
 
 ## 0. 먼저 정할 숫자 셋
 
@@ -27,7 +31,7 @@ description: Flutter 모바일 게임의 첫 화면 묶음을 만드는 절차 �
 Codex 앱 번들의 CLI 를 쓴다. `--full-auto` 는 권한 검사에 막히므로 **`-s workspace-write` 샌드박스, 한 번에 한 장**만 받는다(덤보 드랍에서 굳은 방식).
 
 ```bash
-CX="/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+CX="${CODEX:-/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex}"
 "$CX" exec --skip-git-repo-check -C "$작업폴더" -s workspace-write -i "$참고그림" - <<'P'
 Generate one image and save it as icon_master.png in the working directory.
 ...
@@ -35,7 +39,7 @@ P
 ```
 
 - `-i` 는 여러 값을 받으므로 **프롬프트는 stdin(`-`)** 으로 넘긴다. 인자로 주면 `-i` 가 삼킨다.
-- 결과는 작업 폴더에 바로 떨어진다. 원본은 `~/Documents/Codex/<게임>/<날짜>/<묶음>/` 에 옮겨 둔다.
+- 결과는 작업 폴더에 바로 떨어진다. 원본은 저장소 밖 보관 폴더에 옮겨 둔다.
 - 투명이 필요한 그림은 **단색 #00FF00 배경**으로 받고 직접 뺀다(§3).
 
 받을 것:
@@ -56,12 +60,12 @@ P
    - 전경 = 원본 한 장 그대로(108dp 꽉), 배경 = 가장자리 단색. 원본에 알파가 없어 주인공만 오려 낼 수 없기 때문이다.
    - **주인공을 줄여 여백에 띄우지 않는다.** 다른 앱 사이에서 혼자 작아 보인다. 바깥 18dp 가 잘리는 것은 감수한다.
    - 모노크롬(테마 아이콘)은 내지 않는다. 실루엣으로 뭉개면 못 알아본다.
-4. Play 스토어용 512: 1024 를 `sips -z 512 512` 로 줄여 `docs/store/play-icon-512.png` 에 둔다.
-5. 알림 아이콘(안드로이드)은 흰 실루엣 한 겹이 따로 필요하다(덤보 점프 `tool/make_notify_icon.py`).
+4. Play 스토어용 512: 1024 를 `sips -z 512 512` 로 줄여 `store/play-icon-512.png` 에 둔다.
+5. 알림 아이콘(안드로이드)은 흰 실루엣 한 겹이 따로 필요하다(아이콘 PNG 의 알파만 남겨 흰색으로 칠하면 된다).
 
 ## 3. 투명 빼기 (로고·캐릭터)
 
-PIL 이 없는 맥이라 ffmpeg 를 쓴다:
+PIL 이 없어도 되게 ffmpeg 를 쓴다(`brew install ffmpeg`):
 
 ```bash
 ffmpeg -i in.png -vf "chromakey=0x00FF00:0.22:0.06,despill=type=green:mix=0.6:expand=0.2" out.png
@@ -101,4 +105,4 @@ OS 가 Flutter 를 띄우는 동안 보여 주는 화면이다. 여기에 로고
 - [ ] 실행 화면 색 = `kHomeBackdrop` (iOS storyboard·안드로이드 두 xml·두 styles)
 - [ ] 시험: 단계 순서(첫 실행·두 번째), 각 시간 상수, 로고 경로가 pubspec 에 있음
 - [ ] 실기기에서 지웠다 깔고 첫 실행 → 섬광 없음, 로고 1.1초 / 1.4초가 눈에 남음
-- [ ] 값을 정한 이유를 `docs/prototype.md` 의 번호 붙은 절로 남김
+- [ ] 값을 정한 이유를 `docs/` 의 기록 파일에 남김

@@ -48,7 +48,7 @@ PLAY_PKG=com.example.my_app node $S/play.mjs check   # 등록정보 길이와 �
   (임시 폴더에 둔다).
 - 숫자를 고치려면 `replace.json`을 만든다: `[["270세트","300세트"],["270 sets","300 sets"], ...]`.
   **네 언어의 표기를 모두 넣는다.** 숫자 앞뒤 단위가 언어마다 다르다.
-- 앱 안의 what's-new 카드(`lib/whats_new.dart`, ARB)도 이번 판 내용과 맞는지 본다.
+- 앱 안의 what's-new 카드(있으면)도 이번 판 내용과 맞는지 본다.
 
 ## 2. 빌드
 
@@ -112,8 +112,8 @@ ls -la build/app/outputs/bundle/release/app-release.aab
    - `show`의 출력에서 옛 숫자를 grep 해 0이 나와야 끝이다.
    - 스크린샷: `asc.mjs shots <버전>`(읽기), `asc.mjs upshots <버전> <locale> <dir>`(그 언어 6.9" 통째 교체).
      **심사 대기 중이면 잠겨 있다** — `cancel` → `upshots` → `submit`. Play 는 `play.mjs shots` / `upshots <lang> <dir> ...`.
-     덤보 드랍 스크린샷 만들기: `store/compose_screenshots.py <ko|en|ja|zh>`(원본 `store/raw/<lang>_v2/`), Play 폭은
-     `store/make_play_screenshots.py`. 원본은 시뮬레이터 언어를 바꿔 `--dart-define=DUMBO_SCREENSHOT=true` 로 찍는다.
+     스크린샷 원본은 시뮬레이터 언어를 바꿔 `--dart-define=APP_SCREENSHOT=true`(배너 띠를 끈다)로 실행해
+     `xcrun simctl io booted screenshot` 으로 찍는다(6.9" 기기 = 1320×2868). 문구를 얹으려면 짧은 파이썬(PIL)으로 합성한다.
      스테이지를 바꾸려면 시뮬레이터를 끈 채 앱 컨테이너의 `Library/Preferences/<bundle>.plist` 에서 `flutter.current_stage` 를 고친다
      (켜진 채 고치면 캐시가 덮는다).
    - **마케팅 URL**: `asc.mjs marketing <버전> [url]` (모든 언어). 광고 앱은 꼭 채운다 — AdMob 은 이 도메인에서 app-ads.txt 를 찾는다(덤보 월드 2026-12-08: 비어서 앱 인증 실패). 새 버전은 이전 판 값을 이어받는다.

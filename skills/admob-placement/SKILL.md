@@ -147,7 +147,7 @@ if (screenshotMode) return const SizedBox.shrink();
 개발자 계정 하나가 모든 앱의 광고를 낸다. 2026-10-28 무효 트래픽으로 약 30일 정지됐고, **두 번째는 계정 폐쇄**다. 원인으로 본 것은 주인 폰·시험 빌드·구글 시험 로봇에 실제 광고가 나간 것.
 
 - 실제 단위는 `--dart-define=REAL_ADS=true` 로 만든 빌드에서만 쓴다(App Store IPA, Play production AAB). 그 밖은 전부 시험 단위다: 디버그, `flutter run --release`, 사이드로드, Play 시험 트랙, 스크린샷 모드, TestFlight·Xcode 설치(실행 중 판별), Firebase Test Lab·Play 사전 출시 로봇(실행 중 판별), **판별 실패도 시험 단위**(안전 쪽으로 실패).
-- 결정은 함수 하나(`useTestAds`, 덤보 드랍 `lib/test_ads.dart`)로 모으고, 모든 광고 형식이 그것만 읽는다.
+- 결정은 함수 하나(`useTestAds`, 예: `lib/test_ads.dart`)로 모으고, 모든 광고 형식이 그것만 읽는다.
 - 주인 폰에 출시 빌드를 깔았으면 `ownerTestDeviceIds` 에 기기 ID 를 넣는다. **자기 광고를 누르지 않는다.**
 - 배치도 같이 고쳤다: 배너 위 32pt 는 터치 없는 띠, 배너는 SafeArea 안, 전면 광고 전 400ms 터치 막힌 어둠, 보상형 중복 로드 가드, 힌트 광고는 확인 한 번 거친 뒤.
 - **앱이 배너를 새로 요청할 때는 마지막 노출 뒤 60초**를 지킨다(`_minAppReloadGap`). SDK 자체 새로고침보다 빨리 갈아 끼우면 이상 트래픽으로 센다. 그동안 띠는 높이만 지키고 빈 채로 둔다.
